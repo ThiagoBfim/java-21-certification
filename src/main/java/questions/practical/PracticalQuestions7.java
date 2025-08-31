@@ -1,5 +1,7 @@
 package questions.practical;
 
+import java.util.*;
+
 public class PracticalQuestions7 {
 
     enum Type {
@@ -10,6 +12,33 @@ public class PracticalQuestions7 {
         System.out.println(Type.A.ordinal()); //0
         System.out.println(Type.A.name()); //"A"
     }
+}
+
+class EnumCollectionTest {
+
+    enum EnumCollection {
+        LIST(new ArrayList<>()),
+        SET(new HashSet<>());
+
+        private Collection<String> values;
+        EnumCollection(Collection<String> values) {
+            this.values = values;
+        }
+
+        public Collection<String> addValues(List<String> list) {
+            this.values.addAll(list);
+            return values;
+        }
+    }
+
+    public static void main(String[] args) {
+        List<String> list = Arrays.asList("A", "B", "A", "B");
+        for (EnumCollection value : EnumCollection.values()) {
+            Collection<String> result = value.addValues(list);
+            System.out.println(result);
+        }
+    }
+
 }
 
 class OverrideInterfaces {

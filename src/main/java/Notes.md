@@ -248,6 +248,8 @@ var[] ia = new int[][]{ {1,2}, null}; //does not compile
 int ia[][] = { {1,2}, null};
 int ia[][] = new int[][]{ {1,2}, null};
 int ia[][] = new int[5][0];
+int ia[][] = new int[5][];
+//int ia[][] = new int[][5]; //DOES NOT COMPILE
 //String[ ] sa = new String[3]{ "a", "b", "c"}; //DOES NOT COMPILE, cannot initialize the value and the list
 String[ ] sa = new String[3];
 String[ ] sa = new String[]{ "a", "b", "c"};
@@ -287,7 +289,7 @@ int[10] IA; //DOES NOT COMPILE
     var pooh = """
     "Oh, bother." -Pooh
     """.indent(1);
-    System.out.print(pooh); //" \"Oh, bother.\" -Pooh\n"
+    System.out.print(pooh); //" "Oh, bother." -Pooh\n"
 ```
 
 ```java
@@ -538,7 +540,7 @@ However, for a switch with pattern matching, the JLS explicitly allows case null
             case -2 -> b;
             case 3,4 -> b;
         //            case5, default -> b; //DOES NOT compile
-        default -> b;
+            default -> b;
         };
 
 

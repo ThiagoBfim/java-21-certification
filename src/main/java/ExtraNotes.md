@@ -112,6 +112,10 @@ The method filtering receives a predicate and filter the elements.
 
 .collect(Collectors.filtering(p, Collectors.mapping(Book::title, Collectors.toSet())));
 
+### Collections
+
+Remember that HashMap supports adding null key as well as null values but ConcurrentHashMap does not. Inserting null key or null in a ConcurrentHashMap will throw a NullPointerException. Some candidates have reported getting a question on this aspect of ConcurrentHashMap.
+
 
 #### Reduce
 
@@ -265,17 +269,6 @@ Example:
     # Verify the image
     jimage verify $JAVA_HOME/lib/modules
 
-### IO
-
-When you're using Files.lines(Path path) (from java.nio.file.Files) to read a file line-by-line as a stream, here's what happens if the file is corrupted mid-read.
-
-
-| Situation                   | Outcome                                                                  |
-|-----------------------------|--------------------------------------------------------------------------|
-| File is corrupted on line 2 | `UncheckedIOException` is thrown during stream traversal                 |
-| File encoding is malformed  | `MalformedInputException` wrapped in `UncheckedIOException`              |
-| File deleted mid-stream     | `NoSuchFileException` or `IOException` wrapped in `UncheckedIOException` |
-
 
 ### Thread
 
@@ -324,6 +317,15 @@ This is secure because it means the record class can validate the values before 
 
 When you create a FileOutputStream without specifying the append mode (which can be true or false), it overwrites the existing file.
 
+When you're using Files.lines(Path path) (from java.nio.file.Files) to read a file line-by-line as a stream, here's what happens if the file is corrupted mid-read.
+
+
+| Situation                   | Outcome                                                                             |
+|-----------------------------|-------------------------------------------------------------------------------------|
+| File is corrupted on line 2 | `UncheckedIOException` is thrown during stream traversal extends `RuntimeException` |
+| File encoding is malformed  | `MalformedInputException` wrapped in `UncheckedIOException`                         |
+| File deleted mid-stream     | `NoSuchFileException` or `IOException` wrapped in `UncheckedIOException`            |
+
 #### Glob Pattern
 
 There are questions in the exam that expect you to know basic syntax for the glob pattern. The following description from JavaDoc API is sufficient:
@@ -354,3 +356,4 @@ public static void findFiles() throws Exception {
 
 
 ```
+

@@ -13,6 +13,15 @@ public class PracticalQuestions1 {
         System.out.println(true ^ false);
         System.out.println(true ^ true);
         System.out.println(false ^ false);
+
+
+        int var = 10;
+        var-= 1+5;
+        System.out.println(var); //10-(1+5) = 4
+        int var1 = 20;
+        var1-= var1 + (var1=10) * var1;
+//        var1-= var1 + var1=10 * var1; //DOES NOT COMPILE
+        System.out.println(var1); //20-((20+10) * 10) = -100
     }
 }
 

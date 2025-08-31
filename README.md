@@ -32,7 +32,7 @@ proficiency in modern Java programming.
 
 ### Prerequisites
 
-- Install **Java 21** (JDK 21) from D[Oracle](https://www.oracle.com/java/technologies/javase-downloads.html)
+- Install **Java 21** (JDK 21) from [Oracle](https://www.oracle.com/java/technologies/javase-downloads.html)
   or [OpenJDK](https://jdk.java.net/21/).
 - Install a Java IDE such as **IntelliJ IDEA**, **Eclipse**, or **VS Code**.
 - Basic knowledge of Java is recommended.
